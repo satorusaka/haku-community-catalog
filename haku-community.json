@@ -1,5 +1,17 @@
 {
   "formatVersion": 1,
-  "extensions": [],
+  "extensions": [
+    {
+      "repository": "satorusaka/haku-sg-bus-arrivals",
+      "id": "satorusaka.sgbus",
+      "title": "Singapore buses and trains",
+      "author": "satorusaka",
+      "description": "Live arrival times for the bus stops you choose, and how the MRT and LRT lines are running, from LTA DataMall.",
+      "version": "2.8.1",
+      "commit": "f577e3a50fd035015be1645854562b61cddbabf4",
+      "manifestDigest": "bad467ed3c4934f8b00e01651a0c326855189911b0fda3f0bd929333d7351f1c",
+      "added": "2026-12-27"
+    }
+  ],
   "blocked": []
 }
