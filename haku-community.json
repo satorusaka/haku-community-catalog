@@ -7,9 +7,9 @@
       "title": "Singapore buses and trains",
       "author": "satorusaka",
       "description": "Live arrival times for the bus stops you choose, and how the MRT and LRT lines are running, from LTA DataMall.",
-      "version": "2.8.1",
-      "commit": "f577e3a50fd035015be1645854562b61cddbabf4",
-      "manifestDigest": "bad467ed3c4934f8b00e01651a0c326855189911b0fda3f0bd929333d7351f1c",
+      "version": "2.7.0",
+      "commit": "24e6d21d453d7efcf09d8d79697f2d95c794fe4a",
+      "manifestDigest": "f0da02d033f720a94b52780b6f3b8b13bc4e799af1b0aa960bfa87750eaa0b79",
       "added": "2026-12-27"
     }
   ],
