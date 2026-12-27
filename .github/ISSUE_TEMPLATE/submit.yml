@@ -1,0 +1,31 @@
+name: Submit an extension
+description: List your extension in the community catalog.
+title: 'Submit: '
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: Read the [rules for authors](https://github.com/satorusaka/haku-community-catalog#rules-for-authors) first. The checks answer here in a few minutes.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      placeholder: https://github.com/you/haku-buses
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What it does
+      description: For the person who looks at it, with anything they need to know to try it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you submit
+      options:
+        - label: I made this extension, or its author agreed to list it.
+          required: true
+        - label: It follows the rules for authors.
+          required: true

@@ -1,0 +1,75 @@
+# Finds new releases of the listed extensions, 2 AM in Singapore. As in Submission, the authors' code runs only in `verify`.
+name: Nightly
+on:
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      found: ${{ steps.find.outputs.found }}
+      verify: ${{ steps.find.outputs.verify }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - id: find
+        run: node scripts/nightly.mjs find
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  verify:
+    needs: find
+    if: needs.find.outputs.verify != '[]'
+    name: Verify ${{ matrix.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.verify) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install haku verify
+
+  apply:
+    needs: [find, verify]
+    if: ${{ !cancelled() && needs.find.result == 'success' && needs.find.outputs.found != '[]' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: main
+    permissions:
+      actions: read
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node scripts/nightly.mjs apply
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FOUND: ${{ needs.find.outputs.found }}
